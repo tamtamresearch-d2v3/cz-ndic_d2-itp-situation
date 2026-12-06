@@ -1,19 +1,18 @@
-# Ruční texty k tabulkám elementů – jediný ručně psaný vstup tabulek.
-# Klíč = název třídy ve schématu (např. SituationRecord), pod ním element:
-#
-# SituationRecord:
-#   _: Úvodní věta tabulky (nepovinné).
-#   probabilityOfOccurrence:
-#     note: Popis z pohledu NDIC.
-#     card: "1..1"      # pravidlo NDIC nad rámec schématu (tmavě modře)
-#     required: true    # NDIC vždy vyplňuje
-#     values:           # překlad/upřesnění hodnot výčtu jen pro tento element
-#       certain: jistě nastalo
-#   locationReference:
-#     variants: reduced # u elementu s více typy: výčet typů je zúžený profilem (popisek „zúžený výčet – N“);
-#                       # seznam názvů tříd ([A, B]) uvede jen tyto typy
-#
-# _enum:                # překlady hodnot výčtů pro celý formát (přepisují sdílený slovník kitu)
-#   ProbabilityEnum.certain: jistá
-# _unused_types: [LinearLocation]   # třídy, které schéma připouští, ale formát nepoužívá (ve výčtech variant se neuvádějí)
-{}
+# Ruční texty k tabulkám elementů – viz popis klíčů v kitu (annotations.cs.yaml).
+
+ParkingStatusPublication:
+  parkingTableReference:
+    ndic: Tabulka odpočívek `CzechParkingTableRSD` ve verzi platné v době publikace.
+ParkingStatusInformation:
+  reference:
+    ndic: Odkaz na objekt tabulky odpočívek (odpočívka, skupina parkovacích míst nebo stání).
+  lastUpdated:
+    ndic: Čas posledního odečtu z detekce; u odpočívky a skupiny nejpozdější čas podřízených objektů.
+PlaceStatus:
+  parkingFault:
+    ndic: "`noParkingInformationAvailable`, pokud detekce vozidel nefunguje."
+Occupancy:
+  numberOfSpacesOverride:
+    ndic: Počet míst, ke kterému se obsazenost vztahuje (stání s detekcí ve skupině).
+  numberOfVehicles:
+    ndic: Může být vyšší než počet míst.

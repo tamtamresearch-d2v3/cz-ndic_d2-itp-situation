@@ -1,5 +1,23 @@
-== Příklady
+== Příklady zpráv
 
-// Výřezy vzorků přes tagy – ve vzorku: <!-- tag::location[] --> … <!-- end::location[] -->
-// Celý vzorek: include::{samplesdir}/example.xml[]
-Vzorky jsou součástí balíčku specifikace `{schema-uri}.zip`.
+Vzorky jsou součástí balíčku specifikace `{schema-uri}.zip` (adresář `samples`).
+
+=== rest-area-vrazne-status.xml – stav odpočívky Vražné
+
+Výřez z produkčních dat NDIC (14. 10. 2026): odpočívka Vražné (`restArea-10002`) na dálnici D1.
+
+[source,xml]
+----
+include::{samplesdir}/rest-area-vrazne-status.xml[tags=**]
+----
+
+Hlavička::
+`feedDescription` s identifikátorem zdroje, `feedType` s identifikátorem formátu a odkaz na tabulku odpočívek
+verze 2606.
+
+Odpočívka::
+Odpočívka je otevřená, stav obsazenosti nákladními vozidly `almostFull`.
+
+Skupiny a stání::
+* Tři fyzické skupiny a logická skupina pro nákladní vozidla s počty míst, volných míst, vozidel a obsazeností.
+* Stav jednotlivých stání s detekcí (`occupied`).

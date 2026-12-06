@@ -1,4 +1,146 @@
 == Koncepty
 
-Popis konceptů formátu: co publikace obsahuje, statická vs. dynamická část, popis polohy,
-verzování záznamů. Odkazy na normy: <<EN16157-3>>.
+Formát poskytuje aktuální (dynamické) informace o stavu a obsazenosti dálničních odpočívek: otevřenost
+odpočívky, stav obsazenosti, obsazenost skupin parkovacích míst podle typu vozidla a obsazenost jednotlivých
+stání. Objekty, jejichž stav zpráva popisuje, definuje statický formát `x-format:cz-ndic_d2-itp-table-v2.1`
+(tabulka odpočívek). Tato publikace na ně odkazuje identifikátorem a verzí a polohu neobsahuje.
+
+Formát vychází z DATEX II publikace `prk:ParkingStatusPublication` <<TS16157-6>>.
+
+[[obalka]]
+=== Obálka a hlavička publikace
+
+Každá zpráva je dokument DATEX II 3 s kořenovým elementem `d2:payload` typu `prk:ParkingStatusPublication`
+(`modelBaseVersion="3"`, `@lang`). Formát zprávy identifikují atributy `@profileName`
+(`cz-ndic_d2-itp-situation`) a `@profileVersion` (`2.0`).
+
+Hlavička publikace obsahuje:
+
+* `feedDescription` – identifikátor zdroje dat v registru národního přístupového bodu <<nap>>
+  (`x-source:cz-ndic_d2-itp-situation-v2.0`),
+* `feedType` – identifikátor formátu (`x-format:cz-ndic_d2-itp-situation-v2.0`),
+* `publicationTime` – čas vytvoření publikace,
+* `publicationCreator` – poskytovatel publikace: `cz` a `NDIC`,
+* `parkingTableReference` – odkaz na tabulku odpočívek (identifikátor `CzechParkingTableRSD` a verze tabulky,
+  ke které se stav vztahuje),
+* `headerInformation` – vždy `confidentiality` = `noRestriction` a `informationStatus` = `real`.
+
+Verze v odkazu na tabulku je verze tabulky odpočívek, která je v době publikace platná. Všechny odkazy
+na objekty odpočívek ve zprávě se vztahují k této verzi tabulky.
+
+.Hlavička a odkaz na tabulku odpočívek (vzorek `rest-area-vrazne-status.xml`)
+[source,xml]
+----
+include::{samplesdir}/rest-area-vrazne-status.xml[lines=2]
+include::{samplesdir}/rest-area-vrazne-status.xml[tag=header,indent=2]
+include::{samplesdir}/rest-area-vrazne-status.xml[tag=table-ref,indent=2]
+  ...
+----
+
+[[struktura]]
+=== Struktura publikace
+
+Publikace obsahuje posloupnost stavů `parkingStatusInformation`. Každý stav odkazuje (`reference`,
+`@targetClass="fac:FacilityObject"`, identifikátor a verze) na jeden objekt tabulky odpočívek. Druh stavu
+určuje typ:
+
+[cols="2,3,3",options="header"]
+|===
+|Objekt tabulky (úroveň) |Typ stavu |Obsah
+|odpočívka (0) |`prk:PlaceStatus` |otevřenost, stav obsazenosti, porucha detekce
+|logická skupina parkovacích míst (2) |`parkingStatusInformation` bez přetypování |obsazenost celé odpočívky pro
+jeden typ vozidla
+|fyzická skupina parkovacích míst (2) |`parkingStatusInformation` bez přetypování |obsazenost skupiny
+|parkovací stání (3) |`prk:SpaceStatus` |obsazenost stání (`occupied`)
+|===
+
+Každý stav uvádí čas poslední aktualizace údaje (`lastUpdated`), i když se údaj nezměnil.
+
+[[odpocivka]]
+=== Stav odpočívky
+
+Stav odpočívky (`prk:PlaceStatus`) obsahuje:
+
+* `openingStatus` – otevřenost odpočívky (`open`, `openWithServiceLimitation`, `closed`,
+  `closedOnMaintenance`, `temporarilyClosed`), případně s popisem v `statusDescription`,
+* `status` – stav obsazenosti odpočívky nákladními vozidly (`spacesAvailable`, `almostFull`, `full`,
+  `overcrowding`, `unknown`),
+* `parkingFault` = `noParkingInformationAvailable`, pokud je odpočívka otevřená, ale detekce vozidel nefunguje;
+  údaje o obsazenosti se pak neuvádějí.
+
+Stav odpočívky se uvádí pro odpočívky vybavené detekcí vozidel. Počty volných míst a vozidel pro celou
+odpočívku uvádí logická skupina pro daný typ vozidla (viz <<obsazenost>>).
+
+.Stav odpočívky (vzorek `rest-area-vrazne-status.xml`)
+[source,xml]
+----
+include::{samplesdir}/rest-area-vrazne-status.xml[tag=place,indent=0]
+----
+
+[[obsazenost]]
+=== Obsazenost skupin parkovacích míst
+
+Pro odpočívky s funkční detekcí uvádí stav skupiny obsazenost (`occupancy`):
+
+* `numberOfSpacesOverride` – počet míst, ke kterému se obsazenost vztahuje (počet stání s detekcí ve
+  skupině); vyplňuje se, liší-li se od počtu míst v tabulce odpočívek,
+* `numberOfVacantSpaces` – počet volných míst; nejvýše počet míst skupiny,
+* `numberOfVehicles` – počet vozidel daného typu; může být vyšší než počet míst (vozidla stojí i mimo
+  vyznačená stání),
+* `occupancy` – obsazenost v procentech (podíl vozidel a míst; může překročit 100),
+* `occupancyTrend` – vývoj obsazenosti; data uvádějí `stable` nebo `unknown`.
+
+*Logická skupina* (např. `restArea-10002-statisticalGroup-lorry`) uvádí obsazenost celé odpočívky pro jeden
+typ vozidla; *fyzická skupina* (např. `parkingGroup-100088-0`) obsazenost jedné skupiny stání.
+
+.Obsazenost fyzické a logické skupiny (vzorek `rest-area-vrazne-status.xml`)
+[source,xml]
+----
+include::{samplesdir}/rest-area-vrazne-status.xml[tag=physical,indent=0]
+include::{samplesdir}/rest-area-vrazne-status.xml[tag=logical,indent=0]
+----
+
+Stav obsazenosti odpočívky a skupin se klasifikuje podle podílu obsazenosti:
+
+[cols="2,3",options="header"]
+|===
+|Hodnota |Obsazenost
+|`spacesAvailable` |méně než 80 %
+|`almostFull` |80 % a více, méně než 100 %
+|`full` |100 %
+|`overcrowding` |více než 100 %
+|`unknown` |obsazenost není známa
+|===
+
+[[stani]]
+=== Obsazenost parkovacích stání
+
+Pro odpočívky s detekcí na jednotlivých stáních uvádí stav stání (`prk:SpaceStatus`) obsazenost
+(`occupied` = `true` / `false`) a čas poslední aktualizace.
+
+.Stav parkovacího stání (vzorek `rest-area-vrazne-status.xml`)
+[source,xml]
+----
+include::{samplesdir}/rest-area-vrazne-status.xml[tag=space,indent=0]
+----
+
+[[casy]]
+=== Časové údaje a způsob poskytnutí
+
+* `publicationTime` – čas vytvoření publikace.
+* `lastUpdated` – čas, kdy byl údaj naposledy odečten z detekčního zařízení. U odpočívky a skupiny je to
+  nejpozdější čas aktualizace podřízených objektů.
+
+Publikace poskytuje vždy stav všech odpočívek s detekcí (snímek), na vyžádání odběratele.
+
+[[nepouzite]]
+=== Nepoužité části modelu
+
+Formát nepoužívá nabídku a poptávku po parkovacích místech, stav vjezdů, stav služeb a vybavení ani
+úrovně přeplnění odpočívky.
+
+[[polohy]]
+== Popisování poloh
+
+Publikace neobsahuje polohy. Polohy odpočívek, skupin a stání jsou v tabulce odpočívek
+(`x-format:cz-ndic_d2-itp-table-v2.1`).

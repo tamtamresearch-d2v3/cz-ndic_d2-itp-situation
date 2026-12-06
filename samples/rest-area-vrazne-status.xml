@@ -1,5 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <payload xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:q1="http://datex2.eu/schema/3/parking" xmlns="http://datex2.eu/schema/3/d2Payload" xsi:type="q1:ParkingStatusPublication" lang="cs" modelBaseVersion="3" profileName="cz-ndic_d2-itp-situation" profileVersion="2.0">
+  <!-- tag::header[] -->
   <feedDescription xmlns="http://datex2.eu/schema/3/common">
     <values>
       <value lang="cs">x-source:cz-ndic_d2-itp-situation-v2.0</value>
@@ -11,17 +12,23 @@
     <country>cz</country>
     <nationalIdentifier>NDIC</nationalIdentifier>
   </publicationCreator>
+  <!-- end::header[] -->
+  <!-- tag::table-ref[] -->
   <q1:parkingTableReference id="CzechParkingTableRSD" version="2606" targetClass="prk:ParkingTable"/>
+  <!-- end::table-ref[] -->
   <q1:headerInformation>
     <confidentiality xmlns="http://datex2.eu/schema/3/common">noRestriction</confidentiality>
     <informationStatus xmlns="http://datex2.eu/schema/3/common">real</informationStatus>
   </q1:headerInformation>
+  <!-- tag::place[] -->
   <q1:parkingStatusInformation xsi:type="q1:PlaceStatus">
     <reference xmlns="http://datex2.eu/schema/3/facilities" id="restArea-10002" version="1" targetClass="fac:FacilityObject"/>
     <lastUpdated xmlns="http://datex2.eu/schema/3/facilities">2026-10-14T15:55:23.97Z</lastUpdated>
     <openingStatus xmlns="http://datex2.eu/schema/3/facilities">open</openingStatus>
     <q1:status>almostFull</q1:status>
   </q1:parkingStatusInformation>
+  <!-- end::place[] -->
+  <!-- tag::physical[] -->
   <q1:parkingStatusInformation>
     <reference xmlns="http://datex2.eu/schema/3/facilities" id="parkingGroup-100088-0" version="1" targetClass="fac:FacilityObject"/>
     <lastUpdated xmlns="http://datex2.eu/schema/3/facilities">2026-10-14T15:38:21.458Z</lastUpdated>
@@ -33,6 +40,7 @@
       <q1:occupancyTrend>unknown</q1:occupancyTrend>
     </q1:occupancy>
   </q1:parkingStatusInformation>
+  <!-- end::physical[] -->
   <q1:parkingStatusInformation>
     <reference xmlns="http://datex2.eu/schema/3/facilities" id="parkingGroup-100089-0" version="1" targetClass="fac:FacilityObject"/>
     <lastUpdated xmlns="http://datex2.eu/schema/3/facilities">2026-10-14T15:55:23.926Z</lastUpdated>
@@ -55,6 +63,7 @@
       <q1:occupancyTrend>unknown</q1:occupancyTrend>
     </q1:occupancy>
   </q1:parkingStatusInformation>
+  <!-- tag::logical[] -->
   <q1:parkingStatusInformation>
     <reference xmlns="http://datex2.eu/schema/3/facilities" id="restArea-10002-statisticalGroup-lorry" version="1" targetClass="fac:FacilityObject"/>
     <lastUpdated xmlns="http://datex2.eu/schema/3/facilities">2026-10-14T15:55:23.958Z</lastUpdated>
@@ -66,11 +75,14 @@
       <q1:occupancyTrend>stable</q1:occupancyTrend>
     </q1:occupancy>
   </q1:parkingStatusInformation>
+  <!-- end::logical[] -->
+  <!-- tag::space[] -->
   <q1:parkingStatusInformation xsi:type="q1:SpaceStatus">
     <reference xmlns="http://datex2.eu/schema/3/facilities" id="parkingSpace-101121" version="1" targetClass="fac:FacilityObject"/>
     <lastUpdated xmlns="http://datex2.eu/schema/3/facilities">2026-10-14T14:00:46.015Z</lastUpdated>
     <q1:occupied>true</q1:occupied>
   </q1:parkingStatusInformation>
+  <!-- end::space[] -->
   <q1:parkingStatusInformation xsi:type="q1:SpaceStatus">
     <reference xmlns="http://datex2.eu/schema/3/facilities" id="parkingSpace-101116" version="1" targetClass="fac:FacilityObject"/>
     <lastUpdated xmlns="http://datex2.eu/schema/3/facilities">2026-10-14T12:54:35.85Z</lastUpdated>
