@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<payload xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:q1="http://datex2.eu/schema/3/parking" xmlns="http://datex2.eu/schema/3/d2Payload" xsi:type="q1:ParkingStatusPublication" lang="cs" modelBaseVersion="3" profileName="cz-ndic_d2-itp-situation" profileVersion="2.0">
+<payload xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:q1="http://datex2.eu/schema/3/parking" xmlns="http://datex2.eu/schema/3/d2Payload" xsi:type="q1:ParkingStatusPublication" lang="cs" modelBaseVersion="3">
   <!-- tag::header[] -->
   <feedDescription xmlns="http://datex2.eu/schema/3/common">
     <values>

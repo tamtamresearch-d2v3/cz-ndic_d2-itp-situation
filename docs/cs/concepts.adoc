@@ -11,15 +11,15 @@ Formát vychází z DATEX II publikace `prk:ParkingStatusPublication` <<TS16157-
 === Obálka a hlavička publikace
 
 Každá zpráva je dokument DATEX II 3 s kořenovým elementem `d2:payload` typu `prk:ParkingStatusPublication`
-(`modelBaseVersion="3"`, `@lang`). Formát zprávy identifikují atributy `@profileName`
-(`cz-ndic_d2-itp-situation`) a `@profileVersion` (`2.0`).
+(`modelBaseVersion="3"`, `@lang`). Zdroj a formát zprávy identifikují položky hlavičky `feedDescription`
+a `feedType`.
 
 Hlavička publikace obsahuje:
 
 * `feedDescription` – identifikátor zdroje dat v registru národního přístupového bodu <<nap>>
   (`x-source:cz-ndic_d2-itp-situation-v2.0`),
 * `feedType` – identifikátor formátu (`x-format:cz-ndic_d2-itp-situation-v2.0`),
-* `publicationTime` – čas vytvoření publikace,
+* `publicationTime` – čas vytvoření publikace (UTC, s označením `Z`),
 * `publicationCreator` – poskytovatel publikace: `cz` a `NDIC`,
 * `parkingTableReference` – odkaz na tabulku odpočívek (identifikátor `CzechParkingTableRSD` a verze tabulky,
   ke které se stav vztahuje),
