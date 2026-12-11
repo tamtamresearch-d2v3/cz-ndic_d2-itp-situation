@@ -45,20 +45,41 @@ include::{samplesdir}/rest-area-vrazne-status.xml[tag=table-ref,indent=2]
 === Struktura publikace
 
 Publikace obsahuje posloupnost stavů `parkingStatusInformation`. Každý stav odkazuje (`reference`,
-`@targetClass="fac:FacilityObject"`, identifikátor a verze) na jeden objekt tabulky odpočívek. Druh stavu
-určuje typ:
+`@targetClass="fac:FacilityObject"`, identifikátor a verze) na jeden objekt tabulky odpočívek: odpočívku
+(`prk:PlaceStatus`), logickou nebo fyzickou skupinu parkovacích míst (`parkingStatusInformation` bez přetypování)
+nebo parkovací stání (`prk:SpaceStatus`); viz <<odkazy>>.
 
-[cols="2,3,3",options="header"]
-|===
-|Objekt tabulky (úroveň) |Typ stavu |Obsah
-|odpočívka (0) |`prk:PlaceStatus` |otevřenost, stav obsazenosti, porucha detekce
-|logická skupina parkovacích míst (2) |`parkingStatusInformation` bez přetypování |obsazenost celé odpočívky pro
-jeden typ vozidla
-|fyzická skupina parkovacích míst (2) |`parkingStatusInformation` bez přetypování |obsazenost skupiny
-|parkovací stání (3) |`prk:SpaceStatus` |obsazenost stání (`occupied`)
-|===
+Stav se uvádí jen pro objekty, které jsou v platné verzi tabulky odpočívek, a každý objekt je v publikaci nejvýše
+jednou. Zástupné, testovací ani dočasné identifikátory (např. `restArea-000000` nebo skupina bez pořadí) publikace
+neobsahuje. Objekt, pro který poskytovatel nemá aktuální údaj, se v publikaci neuvádí, nebo se u něj uvede porucha
+(`parkingFault`).
 
 Každý stav uvádí čas poslední aktualizace údaje (`lastUpdated`), i když se údaj nezměnil.
+
+[[odkazy]]
+=== Odkazy na tabulku odpočívek
+
+Stavová publikace odkazuje na čtyři druhy objektů tabulky odpočívek (`x-format:cz-ndic_d2-itp-table-v2.1`).
+Identifikátory se uvádějí přesně v tvaru, v jakém jsou v tabulce:
+
+[cols="2,4,4,3",options="header"]
+|===
+|Objekt |Identifikátor |Příklad |Typ stavu
+|odpočívka |`restArea-<GN odpočívky>` |`restArea-10002` |`prk:PlaceStatus`
+|logická skupina |`restArea-<GN odpočívky>-statisticalGroup-<typ>` |`restArea-10002-statisticalGroup-lorry`
+|`parkingStatusInformation`
+|fyzická skupina |`parkingGroup-<GN skupiny>-<pořadí>` |`parkingGroup-100088-0` |`parkingStatusInformation`
+|parkovací stání |`parkingSpace-<GN stání>` |`parkingSpace-101121` |`prk:SpaceStatus`
+|===
+
+Pořadí je součástí identifikátoru fyzické skupiny vždy, i když má řada v síti GN jen jednu skupinu (`-0`).
+Na vjezdy, parkovací lokality, statistickou lokalitu, služby a vybavení publikace neodkazuje.
+
+`parkingTableReference` uvádí verzi tabulky, která je v době publikace platná. Při vydání nové verze tabulky
+přepne poskytovatel odkaz na ni a identifikátory, verze objektů i počty míst bere ze stejné verze tabulky.
+Identifikátory objektů, na které stavová publikace odkazuje, jsou mezi verzemi tabulky stálé. Pravidla verzování
+objektů a párování stavu s tabulkou popisuje dokumentace tabulky odpočívek (kapitoly Identifikace a verzování,
+Zpracování u odběratele).
 
 [[odpocivka]]
 === Stav odpočívky
@@ -86,8 +107,9 @@ include::{samplesdir}/rest-area-vrazne-status.xml[tag=place,indent=0]
 
 Pro odpočívky s funkční detekcí uvádí stav skupiny obsazenost (`occupancy`):
 
-* `numberOfSpacesOverride` – počet míst, ke kterému se obsazenost vztahuje (počet stání s detekcí ve
-  skupině); vyplňuje se, liší-li se od počtu míst v tabulce odpočívek,
+* `numberOfSpacesOverride` – počet míst, ke kterému se obsazenost vztahuje, tj. počet stání s detekcí ve skupině;
+  vyplňuje se, liší-li se od počtu míst v tabulce odpočívek (část stání nemá detekci); nevyjadřuje dočasné
+  uzavření části odpočívky,
 * `numberOfVacantSpaces` – počet volných míst; nejvýše počet míst skupiny,
 * `numberOfVehicles` – počet vozidel daného typu; může být vyšší než počet míst (vozidla stojí i mimo
   vyznačená stání),
@@ -119,8 +141,12 @@ Stav obsazenosti odpočívky a skupin se klasifikuje podle podílu obsazenosti:
 [[stani]]
 === Obsazenost parkovacích stání
 
-Pro odpočívky s detekcí na jednotlivých stáních uvádí stav stání (`prk:SpaceStatus`) obsazenost
-(`occupied` = `true` / `false`) a čas poslední aktualizace.
+Pro odpočívky s detekcí na jednotlivých stáních uvádí stav stání (`prk:SpaceStatus`):
+
+* `occupied` – obsazenost stání (`true` obsazené, `false` volné),
+* `lastUpdated` – čas posledního potvrzení stavu detektorem,
+* `measurementOrCalculationTime` – nepovinně čas poslední změny obsazenosti stání (příjezd nebo odjezd vozidla);
+  uvádí se, pokud ho detekce poskytuje.
 
 .Stav parkovacího stání (vzorek `rest-area-vrazne-status.xml`)
 [source,xml]
@@ -132,10 +158,15 @@ include::{samplesdir}/rest-area-vrazne-status.xml[tag=space,indent=0]
 === Časové údaje a způsob poskytnutí
 
 * `publicationTime` – čas vytvoření publikace.
-* `lastUpdated` – čas, kdy byl údaj naposledy odečten z detekčního zařízení. U odpočívky a skupiny je to
-  nejpozdější čas aktualizace podřízených objektů.
+* `lastUpdated` – čas, kdy detekční zařízení naposledy potvrdilo stav objektu (i beze změny). U odpočívky
+  a skupiny je to nejpozdější čas podřízených objektů.
+* `measurementOrCalculationTime` (u stání, nepovinný) – čas poslední změny obsazenosti.
 
-Publikace poskytuje vždy stav všech odpočívek s detekcí (snímek), na vyžádání odběratele.
+Publikace poskytuje vždy stav všech odpočívek s detekcí (úplný snímek); snímek se obnovuje každých 5 minut.
+Dlouho nezměněný stav jednotlivého stání sám o sobě neznamená poruchu (např. vozidla stojící přes víkend).
+Nefunguje-li detekce odpočívky (zařízení nekomunikuje nebo se během 24 hodin nezměnil stav žádného jejího stání),
+uvede poskytovatel u odpočívky poruchu (`parkingFault` = `noParkingInformationAvailable`, `status` = `unknown`)
+a stav jejích skupin a stání neuvádí.
 
 [[nepouzite]]
 === Nepoužité části modelu

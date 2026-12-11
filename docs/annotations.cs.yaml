@@ -7,7 +7,7 @@ ParkingStatusInformation:
   reference:
     ndic: Odkaz na objekt tabulky odpočívek (odpočívka, skupina parkovacích míst nebo stání).
   lastUpdated:
-    ndic: Čas posledního odečtu z detekce; u odpočívky a skupiny nejpozdější čas podřízených objektů.
+    ndic: Čas posledního potvrzení stavu detektorem (i beze změny); u odpočívky a skupiny nejpozdější čas podřízených objektů.
 PlaceStatus:
   parkingFault:
     ndic: "`noParkingInformationAvailable`, pokud detekce vozidel nefunguje."

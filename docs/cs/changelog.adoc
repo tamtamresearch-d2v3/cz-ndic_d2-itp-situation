@@ -11,4 +11,4 @@
 ** stav odpočívky uvádí otevřenost, stav obsazenosti a poruchu detekce; počty míst a vozidel uvádí logická
    skupina,
 ** obsazenost skupin uvádí `numberOfSpacesOverride`,
-** čas změny obsazenosti stání (`measurementOrCalculationTime`) se neuvádí.
+** čas změny obsazenosti stání (`measurementOrCalculationTime`) je nepovinný.
