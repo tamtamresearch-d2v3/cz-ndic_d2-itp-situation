@@ -261,20 +261,16 @@ a stav jejích skupin a stání neuvádí.
   odběratel z tabulky.
 * *Porucha a chybějící objekt:* odpočívka s `parkingFault` a objekt, který ve snímku chybí, nemají aktuální stav;
   nezobrazovat je jako volné.
-* *Neznámé hodnoty* výčtů (včetně `_extended`) přeskočit nebo zobrazit obecně.
-* *Porušení pravidel:* je-li objekt ve snímku vícekrát, použít záznam s pozdějším `lastUpdated`; zprávu s jiným
-  `@profileName` nebo `@profileVersion` nezpracovat; záznam s identifikátorem, který v tabulce není, přeskočit.
+* *Porušení pravidel:* je-li objekt ve snímku vícekrát, použít záznam s pozdějším `lastUpdated`; záznam
+  s identifikátorem, který v tabulce není, přeskočit.
 * *Zastaralý snímek:* je-li `publicationTime` posledního přijatého snímku starší než 15 minut, považovat údaje
   o obsazenosti za neznámé.
+include::{kitdir}/shared/cs/zpracovani.adoc[]
 
 [[validace]]
 === Validace
 
-Strukturu zprávy, datové typy a povolené hodnoty výčtů ověří W3C XML schéma z balíčku specifikace
-`{schema-uri}.zip`; vstupním souborem je `schema/DATEXII_3_D2Payload.xsd`. Neověří pravidla formátu, která
-kontroluje poskytovatel (a může zkontrolovat odběratel):
-
-* hlavičku: `@profileName` = `cz-ndic_d2-itp-status`, `@profileVersion` = `2.1`, `feedType` = identifikátor zdroje,
+include::{kitdir}/shared/cs/validace.adoc[]
 * odkaz na platnou verzi tabulky a existenci odkazovaných objektů v ní včetně verze; tvar identifikátorů
   (pořadí u fyzické skupiny, viz <<odkazy>>),
 * každý objekt nejvýše jednou; stav otevřenosti u každé odpočívky tabulky,
