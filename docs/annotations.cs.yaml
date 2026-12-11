@@ -1,30 +1,62 @@
 # Ruční texty k tabulkám elementů – viz popis klíčů v kitu (annotations.cs.yaml).
 
+PayloadPublication:
+  profileName:
+    card: "1..1"
+  profileVersion:
+    card: "1..1"
+  feedType:
+    card: "1..1"
+    ndic: Identifikátor zdroje v registru NAP (`x-source:cz-ndic_d2-itp-status`).
 ParkingStatusPublication:
   parkingTableReference:
+    card: "1..1"
     ndic: Tabulka odpočívek `CzechParkingTableRSD` ve verzi platné v době publikace.
+  headerInformation:
+    card: "1..1"
+HeaderInformation:
+  confidentiality:
+    card: "1..1"
 ParkingStatusInformation:
+  _: Stav jednoho objektu tabulky odpočívek (odpočívky, skupiny parkovacích míst nebo stání). Publikace obsahuje jen aktuální stav; `StatusValidity` se neuvádí.
   reference:
-    ndic: Odkaz na objekt tabulky odpočívek (odpočívka, skupina parkovacích míst nebo stání).
+    ndic: Odkaz na objekt tabulky odpočívek (odpočívka, skupina parkovacích míst nebo stání); `@version` se uvádí vždy a rovná se verzi objektu v tabulce uvedené v `parkingTableReference`.
   lastUpdated:
     card: "1..1"
-    ndic: Čas posledního potvrzení stavu detektorem (i beze změny); u odpočívky a skupiny nejpozdější čas podřízených objektů; u odpočívky bez detekce čas poslední změny stavu otevřenosti.
-PlaceStatus:
+    ndic: Čas posledního potvrzení stavu detektorem (i beze změny); u odpočívky a skupiny nejpozdější čas podřízených objektů (odchylka do 1 s); u odpočívky bez detekce čas poslední změny stavu otevřenosti.
+  openingStatus:
+    ndic: U odpočívky vždy; u skupin a stání se neuvádí.
+  statusDescription:
+    ndic: Jen u odpočívky (např. důvod uzavření nebo omezení).
   parkingFault:
-    ndic: "`noParkingInformationAvailable`, pokud detekce vozidel nefunguje."
+    card: "0..1"
+    ndic: Jen u odpočívky – `noParkingInformationAvailable`, pokud detekce vozidel nefunguje; pak `status` = `unknown` a stavy skupin a stání se neuvádějí.
+  occupancy:
+    ndic: Jen u logické a fyzické skupiny.
+PlaceStatus:
+  status:
+    card: "0..1"
+    ndic: Z obsazenosti logické skupiny `lorry` podle pásem; bez detekce nákladních vozidel se neuvádí.
 Occupancy:
   numberOfSpacesOverride:
+    card: "1..1"
     note: "*Přepsaný počet míst* – umožňuje nahradit statický počet parkovacích míst uvedený v tabulce."
-    ndic: Počet míst, ke kterému se obsazenost vztahuje (stání s detekcí ve skupině).
+    ndic: Počet stání s funkční detekcí ve skupině, ke kterým se obsazenost vztahuje; kapacitu z tabulky nepřepisuje.
   numberOfVacantSpaces:
     card: "1..1"
+    ndic: Nejvýše `numberOfSpacesOverride`.
   numberOfVehicles:
     card: "1..1"
     ndic: Může být vyšší než počet míst.
   occupancy:
     card: "1..1"
+    ndic: Celá procenta – round(100 × `numberOfVehicles` / `numberOfSpacesOverride`); může překročit 100.
+  occupancyTrend:
+    ndic: Jen u logické skupiny.
 SpaceStatus:
+  _: Stav jednoho parkovacího stání tabulky odpočívek. Uvádí se `reference`, `lastUpdated`, `occupied` a nepovinně `measurementOrCalculationTime`; ostatní zděděné prvky se neuvádějí.
   occupied:
     note: "*Obsazeno* – `true`: parkovací stání je obsazené; `false`: parkovací stání je volné."
   measurementOrCalculationTime:
-    note: "*Čas měření nebo výpočtu* – okamžik, kdy byla hodnota změřena nebo vypočtena (u předpovědi i budoucí čas)."
+    note: "*Čas měření nebo výpočtu* – okamžik, kdy byla hodnota změřena nebo vypočtena."
+    ndic: Čas poslední změny obsazenosti stání (užší výklad než v modelu); nepovinný; není v budoucnosti.

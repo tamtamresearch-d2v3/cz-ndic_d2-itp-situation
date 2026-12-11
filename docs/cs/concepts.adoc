@@ -41,7 +41,11 @@ Každá zpráva je dokument DATEX II 3 s kořenovým elementem `d2:payload`. Ko�
 * `@xsi:type` – typ publikace (`prk:ParkingStatusPublication`),
 * `@modelBaseVersion` – verze modelu (`3`),
 * `@lang` – výchozí jazyk textů (`cs`),
-* `@profileName` a `@profileVersion` – identifikátor a verze formátu (`cz-ndic_d2-itp-status`, `2.1`).
+* `@profileName` a `@profileVersion` – identifikátor a verze formátu (`cz-ndic_d2-itp-status`, `2.1`),
+* deklarace jmenných prostorů s prefixy: výchozí `http://datex2.eu/schema/3/d2Payload`, `com`
+  (`…/common`), `fac` (`…/facilities`), `prk` (`…/parking`) a `xsi`. Elementy se uvádějí s prefixem
+  (např. `com:publicationTime`, `fac:reference`, `prk:occupancy`); jmenné prostory se uvnitř dokumentu
+  znovu nedeklarují.
 
 Hlavička publikace obsahuje:
 
@@ -61,7 +65,7 @@ na objekty odpočívek ve zprávě se vztahují k této verzi tabulky.
 .Hlavička a odkaz na tabulku odpočívek (vzorek `rest-area-vrazne-status.xml`)
 [source,xml]
 ----
-include::{samplesdir}/rest-area-vrazne-status.xml[lines=2]
+include::{samplesdir}/rest-area-vrazne-status.xml[lines=2..11]
 include::{samplesdir}/rest-area-vrazne-status.xml[tag=header,indent=2]
 include::{samplesdir}/rest-area-vrazne-status.xml[tag=table-ref,indent=2]
   ...
@@ -77,10 +81,23 @@ nebo parkovací stání (`prk:SpaceStatus`); viz <<odkazy>>.
 
 Stav se uvádí jen pro objekty, které jsou v platné verzi tabulky odpočívek, a každý objekt je v publikaci nejvýše
 jednou. Zástupné, testovací ani dočasné identifikátory (např. `restArea-000000` nebo skupina bez pořadí) publikace
-neobsahuje. Objekt, pro který poskytovatel nemá aktuální údaj, se v publikaci neuvádí, nebo se u něj uvede porucha
-(`parkingFault`).
+neobsahuje. Odpočívka se ve snímku uvádí vždy; skupina nebo stání, pro které poskytovatel nemá aktuální údaj, se neuvádí.
+Porucha (`parkingFault`) se uvádí jen u odpočívky (viz <<odpocivka>>).
 
-Každý stav uvádí čas poslední aktualizace údaje (`lastUpdated`), i když se údaj nezměnil.
+Každý stav uvádí `lastUpdated` (viz <<casy>>). Prvky jednotlivých druhů stavu:
+
+[cols="2,5,4",options="header"]
+|===
+|Druh stavu |Uvádí se |Neuvádí se
+|odpočívka (`prk:PlaceStatus`) |`reference`, `lastUpdated`, `openingStatus`; podle situace `statusDescription`,
+`status`, `parkingFault` |`occupancy`
+|logická a fyzická skupina (`parkingStatusInformation`) |`reference`, `lastUpdated`, `occupancy`
+|`openingStatus`, `statusDescription`, `parkingFault`
+|stání (`prk:SpaceStatus`) |`reference`, `lastUpdated`, `occupied`; nepovinně `measurementOrCalculationTime`
+|`openingStatus`, `statusDescription`, `parkingFault`, `occupancy`
+|===
+
+Publikace obsahuje jen aktuální stav; historické ani předpovídané údaje (`StatusValidity`) neobsahuje.
 
 [[odkazy]]
 === Odkazy na tabulku odpočívek
@@ -105,7 +122,8 @@ Na vjezdy, parkovací lokality, statistickou lokalitu, služby a vybavení publi
 image::odpocivka-hierarchie.svg[Objekty tabulky odpočívek a odkazy stavové publikace,width=100%,align="center"]
 
 `parkingTableReference` uvádí verzi tabulky, která je v době publikace platná. Při vydání nové verze tabulky
-přepne poskytovatel odkaz na ni a identifikátory, verze objektů i počty míst bere ze stejné verze tabulky.
+přepne poskytovatel odkaz na ni až poté, co je nová verze zveřejněna ve zdroji tabulky odpočívek (odkazovaná verze
+je tedy vždy dostupná), a identifikátory, verze objektů i počty míst bere ze stejné verze tabulky.
 Identifikátory objektů, na které stavová publikace odkazuje, jsou mezi verzemi tabulky stálé. Pravidla verzování
 objektů a párování stavu s tabulkou popisuje dokumentace tabulky odpočívek (kapitoly Identifikace a verzování,
 Zpracování u odběratele).
@@ -116,15 +134,27 @@ Zpracování u odběratele).
 Stav odpočívky (`prk:PlaceStatus`) obsahuje:
 
 * `openingStatus` – otevřenost odpočívky (`open`, `openWithServiceLimitation`, `closed`,
-  `closedOnMaintenance`, `temporarilyClosed`), případně s popisem v `statusDescription`,
-* `status` – stav obsazenosti odpočívky nákladními vozidly (`spacesAvailable`, `almostFull`, `full`,
-  `overcrowding`, `unknown`),
-* `parkingFault` = `noParkingInformationAvailable`, pokud je odpočívka otevřená, ale detekce vozidel nefunguje;
-  údaje o obsazenosti se pak neuvádějí.
+  `closedOnMaintenance`, `temporarilyClosed`), případně s popisem v `statusDescription`; za otevřenou se
+  považuje `open` a `openWithServiceLimitation`,
+* `status` – stav obsazenosti odpočívky nákladními vozidly; určuje se z obsazenosti logické skupiny `lorry`
+  podle pásem (viz <<obsazenost>>); nemá-li odpočívka detekci nákladních vozidel, neuvádí se,
+* `parkingFault` = `noParkingInformationAvailable` – porucha detekce (viz <<casy>>).
 
-Stav otevřenosti (`openingStatus`) se uvádí pro všechny odpočívky tabulky odpočívek. Stav obsazenosti
-(`status`) a obsazenost skupin a stání se uvádějí jen pro otevřené odpočívky vybavené funkční detekcí vozidel.
-Počty volných míst a vozidel pro celou odpočívku uvádí logická skupina pro daný typ vozidla (viz <<obsazenost>>).
+Stav otevřenosti se uvádí pro všechny odpočívky tabulky odpočívek. Počty volných míst a vozidel pro celou
+odpočívku uvádí logická skupina pro daný typ vozidla (viz <<obsazenost>>). Podle situace odpočívky obsahuje
+publikace:
+
+[cols="3,2,2,2,3",options="header"]
+|===
+|Situace |`openingStatus` |`status` |`parkingFault` |skupiny a stání
+|odpočívka bez detekce |ano |ne |ne |ne
+|otevřená, detekce funguje |ano |ano (je-li detekce `lorry`) |ne |ano
+|otevřená, porucha detekce |ano |`unknown` |ano |ne
+|zavřená (`closed`, `closedOnMaintenance`, `temporarilyClosed`) |ano |ne |ne |ne
+|===
+
+Dočasné omezení kapacity (částečné uzavření, stavba) formát nevyjadřuje; u odpočívky lze uvést
+`openWithServiceLimitation` a popis ve `statusDescription`.
 
 .Stav odpočívky (vzorek `rest-area-vrazne-status.xml`)
 [source,xml]
@@ -135,21 +165,23 @@ include::{samplesdir}/rest-area-vrazne-status.xml[tag=place,indent=0]
 [[obsazenost]]
 === Obsazenost skupin parkovacích míst
 
-Pro odpočívky s funkční detekcí uvádí stav skupiny obsazenost (`occupancy`):
+Pro otevřené odpočívky s funkční detekcí uvádí stav skupiny obsazenost (`occupancy`):
 
-* `numberOfSpacesOverride` – počet míst, ke kterému se obsazenost vztahuje, tj. počet stání s detekcí ve skupině;
-  vyplňuje se, liší-li se od počtu míst v tabulce odpočívek (část stání nemá detekci); nevyjadřuje dočasné
-  uzavření části odpočívky,
-* `numberOfVacantSpaces` – počet volných míst; nejvýše počet míst skupiny,
+* `numberOfSpacesOverride` – uvádí se vždy; počet stání s funkční detekcí ve skupině, ke kterým se obsazenost
+  vztahuje. Liší-li se od počtu míst v tabulce odpočívek, stav ostatních míst není znám. Celkovou kapacitu
+  nepřepisuje (ta je v tabulce) a nevyjadřuje dočasné uzavření části odpočívky,
+* `numberOfVacantSpaces` – počet volných míst; nejvýše `numberOfSpacesOverride`,
 * `numberOfVehicles` – počet vozidel daného typu; může být vyšší než počet míst (vozidla stojí i mimo
   vyznačená stání),
-* `occupancy` – obsazenost v procentech (podíl vozidel a míst; může překročit 100),
+* `occupancy` – obsazenost v celých procentech: round(100 × `numberOfVehicles` / `numberOfSpacesOverride`);
+  může překročit 100,
 * `occupancyTrend` – vývoj obsazenosti celé odpočívky pro daný typ vozidla (`increasing`, `decreasing`, `stable`,
   `unknown`); uvádí se jen u logické skupiny.
 
 *Logická skupina* (např. `restArea-10002-statisticalGroup-lorry`) uvádí obsazenost celé odpočívky pro jeden
 typ vozidla; uvádí se pro typy vozidel, jejichž místa detekce pokrývá (zpravidla `lorry`, u některých odpočívek
-i `bus` nebo `caravan`). *Fyzická skupina* (např. `parkingGroup-100088-0`) uvádí obsazenost jedné skupiny stání.
+i `bus` nebo `caravan`). Údaje logické skupiny jsou součtem fyzických skupin téhož typu vozidla uvedených
+ve snímku. *Fyzická skupina* (např. `parkingGroup-100088-0`) uvádí obsazenost jedné skupiny stání.
 
 .Obsazenost fyzické a logické skupiny (vzorek `rest-area-vrazne-status.xml`)
 [source,xml]
@@ -158,7 +190,7 @@ include::{samplesdir}/rest-area-vrazne-status.xml[tag=physical,indent=0]
 include::{samplesdir}/rest-area-vrazne-status.xml[tag=logical,indent=0]
 ----
 
-Stav obsazenosti odpočívky a skupin se klasifikuje podle podílu obsazenosti:
+Stav obsazenosti odpočívky (`status`) se určuje z obsazenosti (`occupancy`) logické skupiny `lorry`:
 
 [cols="2,3",options="header"]
 |===
@@ -181,13 +213,17 @@ Trend obsazenosti logické skupiny se klasifikuje podle relativní změny obsaze
 |`unknown` |vývoj není znám
 |===
 
+Pásma trendu přebírá formát z dokumentace verze 2.0; zařazení změn mimo pásma a časové okno, ze kterého se
+změna počítá, upřesní poskytovatel.
+
 [[stani]]
 === Obsazenost parkovacích stání
 
 Pro odpočívky s detekcí na jednotlivých stáních uvádí stav stání (`prk:SpaceStatus`):
 
 * `occupied` – obsazenost stání (`true` obsazené, `false` volné),
-* `lastUpdated` – čas posledního potvrzení stavu detektorem,
+* `lastUpdated` – čas posledního potvrzení stavu detektorem; stání, jehož detektor nepotvrdil stav déle než
+  stanovenou dobu, se neuvádí a nezapočítává se do obsazenosti skupin (`numberOfSpacesOverride` se o ně sníží),
 * `measurementOrCalculationTime` – nepovinně čas poslední změny obsazenosti stání (příjezd nebo odjezd vozidla);
   uvádí se, pokud ho detekce poskytuje.
 
@@ -200,11 +236,14 @@ include::{samplesdir}/rest-area-vrazne-status.xml[tag=space,indent=0]
 [[casy]]
 === Časové údaje a způsob poskytnutí
 
+Všechny časové údaje jsou v UTC s označením `Z`.
+
 * `publicationTime` – čas vytvoření publikace.
 * `lastUpdated` – čas, kdy detekční zařízení naposledy potvrdilo stav objektu (i beze změny). U odpočívky
-  a skupiny je to nejpozdější čas podřízených objektů; u odpočívky bez detekce čas poslední změny stavu
-  otevřenosti.
-* `measurementOrCalculationTime` (u stání, nepovinný) – čas poslední změny obsazenosti.
+  a skupiny odpovídá nejpozdějšímu času podřízených objektů (odchylka do 1 s); u odpočívky bez detekce je to čas
+  poslední změny stavu otevřenosti.
+* `measurementOrCalculationTime` (u stání, nepovinný) – čas poslední změny obsazenosti (užší výklad než
+  v modelu, kde jde o čas měření); není v budoucnosti.
 
 Publikace poskytuje vždy stav všech odpočívek tabulky (úplný snímek); snímek se obnovuje každých 5 minut.
 Dlouho nezměněný stav jednotlivého stání sám o sobě neznamená poruchu (např. vozidla stojící přes víkend).
@@ -219,10 +258,15 @@ a stav jejích skupin a stání neuvádí.
   a verze; polohu, počet míst a typ vozidla bere odběratel z tabulky.
 * *Jiná verze tabulky:* odkazuje-li publikace na jinou verzi, než má odběratel načtenou, načte aktuální tabulku;
   nespárovatelné záznamy přeskočí.
-* *Počet míst:* obsazenost se vztahuje k `numberOfSpacesOverride`, je-li uveden, jinak k počtu míst v tabulce.
+* *Počet míst:* obsazenost se vztahuje k `numberOfSpacesOverride` (stání s detekcí); kapacitu odpočívky bere
+  odběratel z tabulky.
 * *Porucha a chybějící objekt:* odpočívka s `parkingFault` a objekt, který ve snímku chybí, nemají aktuální stav;
   nezobrazovat je jako volné.
 * *Neznámé hodnoty* výčtů (včetně `_extended`) přeskočit nebo zobrazit obecně.
+* *Porušení pravidel:* je-li objekt ve snímku vícekrát, použít záznam s pozdějším `lastUpdated`; zprávu s jiným
+  `@profileName` nebo `@profileVersion` nezpracovat; záznam s identifikátorem, který v tabulce není, přeskočit.
+* *Zastaralý snímek:* je-li `publicationTime` posledního přijatého snímku starší než 15 minut, považovat údaje
+  o obsazenosti za neznámé.
 
 [[validace]]
 === Validace
@@ -235,9 +279,11 @@ kontroluje poskytovatel (a může zkontrolovat odběratel):
 * odkaz na platnou verzi tabulky a existenci odkazovaných objektů v ní včetně verze; tvar identifikátorů
   (pořadí u fyzické skupiny, viz <<odkazy>>),
 * každý objekt nejvýše jednou; stav otevřenosti u každé odpočívky tabulky,
-* `status` podle pásem obsazenosti (viz <<obsazenost>>),
-* `lastUpdated` u každého stavu; u odpočívky a skupiny nejpozdější čas podřízených objektů,
-* u odpočívky s poruchou žádné stavy jejích skupin a stání.
+* prvky podle druhu stavu (tabulka v <<struktura>>) a podle situace odpočívky (tabulka v <<odpocivka>>),
+* `occupancy` podle vzorce, `numberOfVacantSpaces` nejvýše `numberOfSpacesOverride`, údaje logické skupiny
+  rovné součtu fyzických skupin téhož typu, `status` podle pásem obsazenosti logické skupiny `lorry`,
+* `lastUpdated` u každého stavu; u odpočívky a skupiny nejpozdější čas podřízených objektů (odchylka do 1 s),
+* všechny časy v UTC s označením `Z`.
 
 [[nepouzite]]
 === Nepoužité části modelu

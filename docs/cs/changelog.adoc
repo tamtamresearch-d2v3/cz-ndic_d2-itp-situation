@@ -12,6 +12,9 @@
 * Upřesněn význam `lastUpdated` (poslední potvrzení detektorem) a `measurementOrCalculationTime` (poslední změna,
   nepovinný), označení výpadku detekce poruchou, četnost 5 minut, `numberOfSpacesOverride` (stání s detekcí)
   a `occupancyTrend` (jen logická skupina).
+* Doplněna pravidla po revizi: prvky podle druhu stavu a situace odpočívky, výpočet `occupancy` a `status`,
+  porucha jen u odpočívky, přepnutí na novou verzi tabulky, časy v UTC, chování odběratele; vzorek s jmennými
+  prostory deklarovanými v kořeni a s prefixy.
 * Popis odpovídá datům poskytovaným v roce 2026:
 ** stav odpočívky uvádí otevřenost, stav obsazenosti a poruchu detekce; počty míst a vozidel uvádí logická
    skupina,
