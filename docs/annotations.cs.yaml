@@ -7,7 +7,8 @@ ParkingStatusInformation:
   reference:
     ndic: Odkaz na objekt tabulky odpočívek (odpočívka, skupina parkovacích míst nebo stání).
   lastUpdated:
-    ndic: Čas posledního potvrzení stavu detektorem (i beze změny); u odpočívky a skupiny nejpozdější čas podřízených objektů.
+    card: "1..1"
+    ndic: Čas posledního potvrzení stavu detektorem (i beze změny); u odpočívky a skupiny nejpozdější čas podřízených objektů; u odpočívky bez detekce čas poslední změny stavu otevřenosti.
 PlaceStatus:
   parkingFault:
     ndic: "`noParkingInformationAvailable`, pokud detekce vozidel nefunguje."
@@ -15,8 +16,13 @@ Occupancy:
   numberOfSpacesOverride:
     note: "*Přepsaný počet míst* – umožňuje nahradit statický počet parkovacích míst uvedený v tabulce."
     ndic: Počet míst, ke kterému se obsazenost vztahuje (stání s detekcí ve skupině).
+  numberOfVacantSpaces:
+    card: "1..1"
   numberOfVehicles:
+    card: "1..1"
     ndic: Může být vyšší než počet míst.
+  occupancy:
+    card: "1..1"
 SpaceStatus:
   occupied:
     note: "*Obsazeno* – `true`: parkovací stání je obsazené; `false`: parkovací stání je volné."

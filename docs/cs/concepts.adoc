@@ -9,8 +9,8 @@ Formát vychází z DATEX II publikace `prk:ParkingStatusPublication` <<TS16157-
 
 V přehledu:
 
-* *Pokrytí:* odpočívky vybavené detekcí vozidel (v prosinci 2026 kolem 20 ze 159 odpočívek tabulky); detekce
-  nemusí pokrývat všechna stání odpočívky.
+* *Pokrytí:* stav otevřenosti všech odpočívek tabulky; obsazenost odpočívek vybavených detekcí vozidel (v prosinci
+  2026 kolem 20 ze 159 odpočívek tabulky); detekce nemusí pokrývat všechna stání odpočívky.
 * *Aktualizace:* úplný snímek každých 5 minut (viz <<casy>>).
 * *Vazba na tabulku:* odkazy identifikátorem a verzí na odpočívky, skupiny a stání tabulky odpočívek (viz
   <<odkazy>>).
@@ -28,7 +28,7 @@ tabulky odpočívek. Dále:
 |===
 |Pojem |Význam
 |detekce |zařízení zjišťující obsazenost jednotlivých stání nebo počet vozidel
-|snímek |publikace se stavem všech odpočívek s detekcí v jednom okamžiku
+|snímek |publikace se stavem všech odpočívek tabulky v jednom okamžiku
 |porucha detekce |stav, kdy detekce odpočívky nekomunikuje nebo nehlásí změny; obsazenost se pak neuvádí
 |obsazenost |podíl vozidel a míst skupiny v procentech; může překročit 100
 |===
@@ -122,8 +122,9 @@ Stav odpočívky (`prk:PlaceStatus`) obsahuje:
 * `parkingFault` = `noParkingInformationAvailable`, pokud je odpočívka otevřená, ale detekce vozidel nefunguje;
   údaje o obsazenosti se pak neuvádějí.
 
-Stav odpočívky se uvádí pro odpočívky vybavené detekcí vozidel. Počty volných míst a vozidel pro celou
-odpočívku uvádí logická skupina pro daný typ vozidla (viz <<obsazenost>>).
+Stav otevřenosti (`openingStatus`) se uvádí pro všechny odpočívky tabulky odpočívek. Stav obsazenosti
+(`status`) a obsazenost skupin a stání se uvádějí jen pro otevřené odpočívky vybavené funkční detekcí vozidel.
+Počty volných míst a vozidel pro celou odpočívku uvádí logická skupina pro daný typ vozidla (viz <<obsazenost>>).
 
 .Stav odpočívky (vzorek `rest-area-vrazne-status.xml`)
 [source,xml]
@@ -147,7 +148,8 @@ Pro odpočívky s funkční detekcí uvádí stav skupiny obsazenost (`occupancy
   `unknown`); uvádí se jen u logické skupiny.
 
 *Logická skupina* (např. `restArea-10002-statisticalGroup-lorry`) uvádí obsazenost celé odpočívky pro jeden
-typ vozidla; *fyzická skupina* (např. `parkingGroup-100088-0`) obsazenost jedné skupiny stání.
+typ vozidla; uvádí se pro typy vozidel, jejichž místa detekce pokrývá (zpravidla `lorry`, u některých odpočívek
+i `bus` nebo `caravan`). *Fyzická skupina* (např. `parkingGroup-100088-0`) uvádí obsazenost jedné skupiny stání.
 
 .Obsazenost fyzické a logické skupiny (vzorek `rest-area-vrazne-status.xml`)
 [source,xml]
@@ -166,6 +168,17 @@ Stav obsazenosti odpočívky a skupin se klasifikuje podle podílu obsazenosti:
 |`full` |100 %
 |`overcrowding` |více než 100 %
 |`unknown` |obsazenost není známa
+|===
+
+Trend obsazenosti logické skupiny se klasifikuje podle relativní změny obsazenosti:
+
+[cols="2,3",options="header"]
+|===
+|Hodnota |Relativní změna obsazenosti
+|`decreasing` |od −20 % (bez) do −10 % (včetně)
+|`stable` |od −5 % do 5 % (bez krajních hodnot)
+|`increasing` |od 10 % (včetně) do 20 % (bez)
+|`unknown` |vývoj není znám
 |===
 
 [[stani]]
@@ -189,10 +202,11 @@ include::{samplesdir}/rest-area-vrazne-status.xml[tag=space,indent=0]
 
 * `publicationTime` – čas vytvoření publikace.
 * `lastUpdated` – čas, kdy detekční zařízení naposledy potvrdilo stav objektu (i beze změny). U odpočívky
-  a skupiny je to nejpozdější čas podřízených objektů.
+  a skupiny je to nejpozdější čas podřízených objektů; u odpočívky bez detekce čas poslední změny stavu
+  otevřenosti.
 * `measurementOrCalculationTime` (u stání, nepovinný) – čas poslední změny obsazenosti.
 
-Publikace poskytuje vždy stav všech odpočívek s detekcí (úplný snímek); snímek se obnovuje každých 5 minut.
+Publikace poskytuje vždy stav všech odpočívek tabulky (úplný snímek); snímek se obnovuje každých 5 minut.
 Dlouho nezměněný stav jednotlivého stání sám o sobě neznamená poruchu (např. vozidla stojící přes víkend).
 Nefunguje-li detekce odpočívky (zařízení nekomunikuje nebo se během 24 hodin nezměnil stav žádného jejího stání),
 uvede poskytovatel u odpočívky poruchu (`parkingFault` = `noParkingInformationAvailable`, `status` = `unknown`)
@@ -220,7 +234,7 @@ kontroluje poskytovatel (a může zkontrolovat odběratel):
 * hlavičku: `@profileName` = `cz-ndic_d2-itp-status`, `@profileVersion` = `2.1`, `feedType` = identifikátor zdroje,
 * odkaz na platnou verzi tabulky a existenci odkazovaných objektů v ní včetně verze; tvar identifikátorů
   (pořadí u fyzické skupiny, viz <<odkazy>>),
-* každý objekt nejvýše jednou,
+* každý objekt nejvýše jednou; stav otevřenosti u každé odpočívky tabulky,
 * `status` podle pásem obsazenosti (viz <<obsazenost>>),
 * `lastUpdated` u každého stavu; u odpočívky a skupiny nejpozdější čas podřízených objektů,
 * u odpočívky s poruchou žádné stavy jejích skupin a stání.
