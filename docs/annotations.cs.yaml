@@ -13,6 +13,12 @@ PlaceStatus:
     ndic: "`noParkingInformationAvailable`, pokud detekce vozidel nefunguje."
 Occupancy:
   numberOfSpacesOverride:
+    note: "*Přepsaný počet míst* – umožňuje nahradit statický počet parkovacích míst uvedený v tabulce."
     ndic: Počet míst, ke kterému se obsazenost vztahuje (stání s detekcí ve skupině).
   numberOfVehicles:
     ndic: Může být vyšší než počet míst.
+SpaceStatus:
+  occupied:
+    note: "*Obsazeno* – `true`: parkovací stání je obsazené; `false`: parkovací stání je volné."
+  measurementOrCalculationTime:
+    note: "*Čas měření nebo výpočtu* – okamžik, kdy byla hodnota změřena nebo vypočtena (u předpovědi i budoucí čas)."
