@@ -1,12 +1,7 @@
 <?xml version='1.0' encoding='UTF-8'?>
-<payload xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:q1="http://datex2.eu/schema/3/parking" xmlns="http://datex2.eu/schema/3/d2Payload" xsi:type="q1:ParkingStatusPublication" lang="cs" modelBaseVersion="3">
+<payload xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:q1="http://datex2.eu/schema/3/parking" xmlns="http://datex2.eu/schema/3/d2Payload" xsi:type="q1:ParkingStatusPublication" lang="cs" modelBaseVersion="3" profileName="cz-ndic_d2-itp-status" profileVersion="2.1">
   <!-- tag::header[] -->
-  <feedDescription xmlns="http://datex2.eu/schema/3/common">
-    <values>
-      <value lang="cs">x-source:cz-ndic_d2-itp-status</value>
-    </values>
-  </feedDescription>
-  <feedType xmlns="http://datex2.eu/schema/3/common">x-format:cz-ndic_d2-itp-status-v2.0</feedType>
+  <feedType xmlns="http://datex2.eu/schema/3/common">x-source:cz-ndic_d2-itp-status</feedType>
   <publicationTime xmlns="http://datex2.eu/schema/3/common">2026-10-14T16:05:25.971538Z</publicationTime>
   <publicationCreator xmlns="http://datex2.eu/schema/3/common">
     <country>cz</country>

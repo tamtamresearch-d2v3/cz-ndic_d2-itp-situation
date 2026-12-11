@@ -1,6 +1,18 @@
 = Změny formátu
 // Jen změny formátu (schéma, výběr, vzorky). Změny textu dokumentace -> docs/<lang>/changelog.adoc
 
+== 2.1
+
+* Hlavička zprávy jednotně s ostatními formáty NDIC: formát identifikují atributy kořene `@profileName`
+  (`cz-ndic_d2-itp-status`) a `@profileVersion` (`2.1`), `feedType` nese identifikátor zdroje z registru NAP
+  (`x-source:cz-ndic_d2-itp-status`), `feedDescription` se neuvádí, tvůrce publikace `cz` / `NDIC`.
+* Výběr a schéma zúženy na obsah, který se publikuje: vypnuty třídy stavu vjezdů (`AccessStatus`), úrovní přeplnění
+  (`ThresholdConfiguration`, `StatusConfiguration`, `Thresholds`, `VehiclesOnSiteThresholds`) a nepoužitá
+  `HazardousMaterials`, 5 nepoužitých volitelných členů a literály, které vylučuje dokumentace (`confidentiality`,
+  `informationStatus`, `openingStatus`, `status`, `parkingFault`; `occupancyTrend` jen `increasing`, `decreasing`,
+  `stable`, `unknown`). Data verze 2.0 jsou vůči zúženému schématu validní.
+* Vzorek Vražné (L) s hlavičkou verze 2.1.
+
 == 2.0
 
 * První verze v DATEX II 3.4 (2024).

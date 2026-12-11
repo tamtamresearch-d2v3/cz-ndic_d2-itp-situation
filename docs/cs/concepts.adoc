@@ -10,20 +10,24 @@ Formát vychází z DATEX II publikace `prk:ParkingStatusPublication` <<TS16157-
 [[obalka]]
 === Obálka a hlavička publikace
 
-Každá zpráva je dokument DATEX II 3 s kořenovým elementem `d2:payload` typu `prk:ParkingStatusPublication`
-(`modelBaseVersion="3"`, `@lang`). Zdroj a formát zprávy identifikují položky hlavičky `feedDescription`
-a `feedType`.
+Každá zpráva je dokument DATEX II 3 s kořenovým elementem `d2:payload`. Kořenový element nese:
+
+* `@xsi:type` – typ publikace (`prk:ParkingStatusPublication`),
+* `@modelBaseVersion` – verze modelu (`3`),
+* `@lang` – výchozí jazyk textů (`cs`),
+* `@profileName` a `@profileVersion` – identifikátor a verze formátu (`cz-ndic_d2-itp-status`, `2.1`).
 
 Hlavička publikace obsahuje:
 
-* `feedDescription` – identifikátor zdroje dat v registru národního přístupového bodu <<nap>>
+* `feedType` – identifikátor zdroje dat v registru národního přístupového bodu <<nap>>
   (`x-source:cz-ndic_d2-itp-status`),
-* `feedType` – identifikátor formátu (`x-format:cz-ndic_d2-itp-status-v2.0`),
 * `publicationTime` – čas vytvoření publikace (UTC, s označením `Z`),
 * `publicationCreator` – poskytovatel publikace: `cz` a `NDIC`,
 * `parkingTableReference` – odkaz na tabulku odpočívek (identifikátor `CzechParkingTableRSD` a verze tabulky,
   ke které se stav vztahuje),
 * `headerInformation` – vždy `confidentiality` = `noRestriction` a `informationStatus` = `real`.
+
+Element `feedDescription` se neuvádí. Kořenový element neuvádí `xsi:schemaLocation`.
 
 Verze v odkazu na tabulku je verze tabulky odpočívek, která je v době publikace platná. Všechny odkazy
 na objekty odpočívek ve zprávě se vztahují k této verzi tabulky.

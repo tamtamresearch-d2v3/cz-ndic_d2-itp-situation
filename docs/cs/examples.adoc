@@ -12,8 +12,8 @@ include::{samplesdir}/rest-area-vrazne-status.xml[tags=**]
 ----
 
 Hlavička::
-`feedDescription` s identifikátorem zdroje, `feedType` s identifikátorem formátu a odkaz na tabulku odpočívek
-verze 2606.
+Formát v atributech kořene (`@profileName`, `@profileVersion`), `feedType` s identifikátorem zdroje a odkaz
+na tabulku odpočívek verze 2606.
 
 Odpočívka::
 Odpočívka je otevřená, stav obsazenosti nákladními vozidly `almostFull`.
