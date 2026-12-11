@@ -3,7 +3,7 @@
 // Revize dokumentace (MAJOR.MINOR.REVIZE). Změny formátu viz CHANGELOG.adoc ve specifikaci.
 === 2.0.0
 
-* Dokumentace formátu `cz-ndic_d2-itp-situation` verze 2.0 (DATEX II 3.4), převzatá z dokumentace verze 2.0
+* Dokumentace formátu `cz-ndic_d2-itp-status` (dříve `cz-ndic_d2-itp-situation`) verze 2.0 (DATEX II 3.4), převzatá z dokumentace verze 2.0
   (5. 4. 2024) do jednotné podoby dokumentace formátů NDIC.
 * Popis odpovídá datům poskytovaným v roce 2026:
 ** stav odpočívky uvádí otevřenost, stav obsazenosti a poruchu detekce; počty míst a vozidel uvádí logická

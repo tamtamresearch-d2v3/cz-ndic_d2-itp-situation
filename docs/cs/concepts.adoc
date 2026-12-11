@@ -17,7 +17,7 @@ a `feedType`.
 Hlavička publikace obsahuje:
 
 * `feedDescription` – identifikátor zdroje dat v registru národního přístupového bodu <<nap>>
-  (`x-source:cz-ndic_d2-itp-situation-v2.0`),
+  (`x-source:cz-ndic_d2-itp-status`),
 * `feedType` – identifikátor formátu (`x-format:cz-ndic_d2-itp-status-v2.0`),
 * `publicationTime` – čas vytvoření publikace (UTC, s označením `Z`),
 * `publicationCreator` – poskytovatel publikace: `cz` a `NDIC`,

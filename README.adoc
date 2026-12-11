@@ -1,7 +1,7 @@
-= cz-ndic_d2-itp-situation
+= cz-ndic_d2-itp-status
 :toc: macro
 
-Repozitář formátu NDIC `cz-ndic_d2-itp-situation` – specifikace (FSP) a její dokumentace.
+Repozitář formátu NDIC `cz-ndic_d2-itp-status` (repozitář dosud pod jménem `cz-ndic_d2-itp-situation`) – specifikace (FSP) a její dokumentace.
 
 toc::[]
 

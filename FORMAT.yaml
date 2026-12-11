@@ -20,7 +20,7 @@ identification: feedType
 schema:
   dir: schema
   entry: DATEXII_3_D2Payload.xsd
-selection: sel/cz-ndic_d2-itp-situation.sel
+selection: sel/cz-ndic_d2-itp-status.sel
 samples: samples
 maintainer:
   name: Petr Bureš

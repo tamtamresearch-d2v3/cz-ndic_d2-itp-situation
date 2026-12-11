@@ -3,7 +3,7 @@
   <!-- tag::header[] -->
   <feedDescription xmlns="http://datex2.eu/schema/3/common">
     <values>
-      <value lang="cs">x-source:cz-ndic_d2-itp-situation-v2.0</value>
+      <value lang="cs">x-source:cz-ndic_d2-itp-status</value>
     </values>
   </feedDescription>
   <feedType xmlns="http://datex2.eu/schema/3/common">x-format:cz-ndic_d2-itp-status-v2.0</feedType>
