@@ -213,8 +213,7 @@ Trend obsazenosti logické skupiny se klasifikuje podle relativní změny obsaze
 |`unknown` |vývoj není znám
 |===
 
-Pásma trendu přebírá formát z dokumentace verze 2.0; zařazení změn mimo pásma a časové okno, ze kterého se
-změna počítá, upřesní poskytovatel.
+Zařazení změn mimo pásma a časové okno, ze kterého se změna počítá, upřesní poskytovatel.
 
 [[stani]]
 === Obsazenost parkovacích stání
