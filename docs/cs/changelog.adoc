@@ -7,6 +7,11 @@
   z dokumentace verze 2.0 (5. 4. 2024) do jednotné podoby dokumentace formátů NDIC.
 * Změny formátu 2.1: hlavička zprávy (`@profileName`, `@profileVersion`, identifikátor zdroje ve `feedType`)
   a profil zúžený na publikovaný obsah; tabulky elementů v kapitole 4 popisují celý zúžený profil.
+* Doplněn přehled formátu, kapitoly Pojmy, Odkazy na tabulku odpočívek (tvar identifikátorů, obrázek), Zpracování
+  u odběratele a Validace.
+* Upřesněn význam `lastUpdated` (poslední potvrzení detektorem) a `measurementOrCalculationTime` (poslední změna,
+  nepovinný), označení výpadku detekce poruchou, četnost 5 minut, `numberOfSpacesOverride` (stání s detekcí)
+  a `occupancyTrend` (jen logická skupina).
 * Popis odpovídá datům poskytovaným v roce 2026:
 ** stav odpočívky uvádí otevřenost, stav obsazenosti a poruchu detekce; počty míst a vozidel uvádí logická
    skupina,
