@@ -4,4 +4,6 @@
 == 2.0
 
 * První verze v DATEX II 3.4 (2024).
+* Identifikátor formátu `x-format:cz-ndic_d2-itp-status-v2.0` (dříve `x-format:cz-ndic_d2-itp-situation-v2.0`) – formát popisuje
+  stav a obsazenost odpočívek, ne situace (DATEX II `SituationPublication`); obsah formátu se nemění.
 * Vzorek Vražné (L) z produkčních dat 14. 10. 2026, odkazy na tabulku `CzechParkingTableRSD` verze 2606.

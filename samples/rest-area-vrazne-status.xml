@@ -6,7 +6,7 @@
       <value lang="cs">x-source:cz-ndic_d2-itp-situation-v2.0</value>
     </values>
   </feedDescription>
-  <feedType xmlns="http://datex2.eu/schema/3/common">x-format:cz-ndic_d2-itp-situation-v2.0</feedType>
+  <feedType xmlns="http://datex2.eu/schema/3/common">x-format:cz-ndic_d2-itp-status-v2.0</feedType>
   <publicationTime xmlns="http://datex2.eu/schema/3/common">2026-10-14T16:05:25.971538Z</publicationTime>
   <publicationCreator xmlns="http://datex2.eu/schema/3/common">
     <country>cz</country>

@@ -1,5 +1,5 @@
 # Metadata formátu – součást vydání specifikace (tag v2.0).
-id: x-format:cz-ndic_d2-itp-situation-v2.0
+id: x-format:cz-ndic_d2-itp-status-v2.0
 version: '2.0'
 name:
   cs: DATEX II Parking Status Publication – Stav dálničních odpočívek

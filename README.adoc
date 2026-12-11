@@ -8,7 +8,7 @@ toc::[]
 == Obsah
 
 [horizontal]
-`FORMAT.yaml`:: metadata formátu: `id` (`x-format:cz-ndic_d2-itp-situation-vX.Y`), verze MAJOR.MINOR
+`FORMAT.yaml`:: metadata formátu: `id` (`x-format:cz-ndic_d2-itp-status-vX.Y`), verze MAJOR.MINOR
 `schema/`:: závazné XSD (generováno webtoolem DATEX II)
 `sel/`:: výběr profilu z webtoolu – zdroj pravdy pro schéma
 `samples/`:: vzorky; každý musí být validní vůči schématu
@@ -21,7 +21,7 @@ toc::[]
 |===
 |tag |co vznikne |podmínky
 
-|`vX.Y` |`cz-ndic_d2-itp-situation-vX.Y.zip` (FORMAT.yaml, schema, sel, samples, CHANGELOG) |`FORMAT.yaml version = X.Y`, validní vzorky
+|`vX.Y` |`cz-ndic_d2-itp-status-vX.Y.zip` (FORMAT.yaml, schema, sel, samples, CHANGELOG) |`FORMAT.yaml version = X.Y`, validní vzorky
 |`docs-<lang>-vX.Y.N` |PDF + HTML jazykové varianty `<lang>` z obsahu specifikace v tagu `vX.Y` |`FORMAT.yaml version = X.Y`, `docs/<lang>/DOC.yaml revision = N`, bez osiřelých anotací
 |===
 
