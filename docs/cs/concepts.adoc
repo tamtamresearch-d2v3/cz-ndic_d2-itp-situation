@@ -7,6 +7,32 @@ stání. Objekty, jejichž stav zpráva popisuje, definuje statický formát `x-
 
 Formát vychází z DATEX II publikace `prk:ParkingStatusPublication` <<TS16157-6>>.
 
+V přehledu:
+
+* *Pokrytí:* odpočívky vybavené detekcí vozidel (v prosinci 2026 kolem 20 ze 159 odpočívek tabulky); detekce
+  nemusí pokrývat všechna stání odpočívky.
+* *Aktualizace:* úplný snímek každých 5 minut (viz <<casy>>).
+* *Vazba na tabulku:* odkazy identifikátorem a verzí na odpočívky, skupiny a stání tabulky odpočívek (viz
+  <<odkazy>>).
+* *Přístup:* zdroje dat v tomto formátu, jejich přístupové body a podmínky užití uvádí registr národního
+  přístupového bodu <<nap>> (zdroj `x-source:cz-ndic_d2-itp-status`).
+* *Známá omezení:* neúplné pokrytí stání detekcí; výpadky detekce se označují poruchou odpočívky.
+
+[[pojmy]]
+=== Pojmy
+
+Odpočívka, logická a fyzická skupina parkovacích míst a parkovací stání mají stejný význam jako v dokumentaci
+tabulky odpočívek. Dále:
+
+[cols="2,5",options="header"]
+|===
+|Pojem |Význam
+|detekce |zařízení zjišťující obsazenost jednotlivých stání nebo počet vozidel
+|snímek |publikace se stavem všech odpočívek s detekcí v jednom okamžiku
+|porucha detekce |stav, kdy detekce odpočívky nekomunikuje nebo nehlásí změny; obsazenost se pak neuvádí
+|obsazenost |podíl vozidel a míst skupiny v procentech; může překročit 100
+|===
+
 [[obalka]]
 === Obálka a hlavička publikace
 
@@ -75,6 +101,9 @@ Identifikátory se uvádějí přesně v tvaru, v jakém jsou v tabulce:
 Pořadí je součástí identifikátoru fyzické skupiny vždy, i když má řada v síti GN jen jednu skupinu (`-0`).
 Na vjezdy, parkovací lokality, statistickou lokalitu, služby a vybavení publikace neodkazuje.
 
+.Objekty tabulky odpočívek a odkazy stavové publikace (oranžově objekty, jejichž stav publikace uvádí)
+image::odpocivka-hierarchie.svg[Objekty tabulky odpočívek a odkazy stavové publikace,width=100%,align="center"]
+
 `parkingTableReference` uvádí verzi tabulky, která je v době publikace platná. Při vydání nové verze tabulky
 přepne poskytovatel odkaz na ni a identifikátory, verze objektů i počty míst bere ze stejné verze tabulky.
 Identifikátory objektů, na které stavová publikace odkazuje, jsou mezi verzemi tabulky stálé. Pravidla verzování
@@ -114,7 +143,8 @@ Pro odpočívky s funkční detekcí uvádí stav skupiny obsazenost (`occupancy
 * `numberOfVehicles` – počet vozidel daného typu; může být vyšší než počet míst (vozidla stojí i mimo
   vyznačená stání),
 * `occupancy` – obsazenost v procentech (podíl vozidel a míst; může překročit 100),
-* `occupancyTrend` – vývoj obsazenosti; data uvádějí `stable` nebo `unknown`.
+* `occupancyTrend` – vývoj obsazenosti celé odpočívky pro daný typ vozidla (`increasing`, `decreasing`, `stable`,
+  `unknown`); uvádí se jen u logické skupiny.
 
 *Logická skupina* (např. `restArea-10002-statisticalGroup-lorry`) uvádí obsazenost celé odpočívky pro jeden
 typ vozidla; *fyzická skupina* (např. `parkingGroup-100088-0`) obsazenost jedné skupiny stání.
@@ -167,6 +197,33 @@ Dlouho nezměněný stav jednotlivého stání sám o sobě neznamená poruchu (
 Nefunguje-li detekce odpočívky (zařízení nekomunikuje nebo se během 24 hodin nezměnil stav žádného jejího stání),
 uvede poskytovatel u odpočívky poruchu (`parkingFault` = `noParkingInformationAvailable`, `status` = `unknown`)
 a stav jejích skupin a stání neuvádí.
+
+[[zpracovani]]
+=== Zpracování u odběratele
+
+* *Spárování:* záznam se páruje s objektem tabulky verze uvedené v `parkingTableReference` podle identifikátoru
+  a verze; polohu, počet míst a typ vozidla bere odběratel z tabulky.
+* *Jiná verze tabulky:* odkazuje-li publikace na jinou verzi, než má odběratel načtenou, načte aktuální tabulku;
+  nespárovatelné záznamy přeskočí.
+* *Počet míst:* obsazenost se vztahuje k `numberOfSpacesOverride`, je-li uveden, jinak k počtu míst v tabulce.
+* *Porucha a chybějící objekt:* odpočívka s `parkingFault` a objekt, který ve snímku chybí, nemají aktuální stav;
+  nezobrazovat je jako volné.
+* *Neznámé hodnoty* výčtů (včetně `_extended`) přeskočit nebo zobrazit obecně.
+
+[[validace]]
+=== Validace
+
+Strukturu zprávy, datové typy a povolené hodnoty výčtů ověří W3C XML schéma z balíčku specifikace
+`{schema-uri}.zip`; vstupním souborem je `schema/DATEXII_3_D2Payload.xsd`. Neověří pravidla formátu, která
+kontroluje poskytovatel (a může zkontrolovat odběratel):
+
+* hlavičku: `@profileName` = `cz-ndic_d2-itp-status`, `@profileVersion` = `2.1`, `feedType` = identifikátor zdroje,
+* odkaz na platnou verzi tabulky a existenci odkazovaných objektů v ní včetně verze; tvar identifikátorů
+  (pořadí u fyzické skupiny, viz <<odkazy>>),
+* každý objekt nejvýše jednou,
+* `status` podle pásem obsazenosti (viz <<obsazenost>>),
+* `lastUpdated` u každého stavu; u odpočívky a skupiny nejpozdější čas podřízených objektů,
+* u odpočívky s poruchou žádné stavy jejích skupin a stání.
 
 [[nepouzite]]
 === Nepoužité části modelu
