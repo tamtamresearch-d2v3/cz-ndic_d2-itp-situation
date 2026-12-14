@@ -202,18 +202,18 @@ Stav obsazenosti odpočívky (`status`) se určuje z obsazenosti (`occupancy`) l
 |`unknown` |obsazenost není známa
 |===
 
-Trend obsazenosti logické skupiny se klasifikuje podle relativní změny obsazenosti:
+Trend obsazenosti logické skupiny se určuje ze sklonu regresní křivky vývoje obsazenosti za posledních 60 minut:
 
 [cols="2,3",options="header"]
 |===
-|Hodnota |Relativní změna obsazenosti
-|`decreasing` |od −20 % (bez) do −10 % (včetně)
-|`stable` |od −5 % do 5 % (bez krajních hodnot)
-|`increasing` |od 10 % (včetně) do 20 % (bez)
-|`unknown` |vývoj není znám
+|Hodnota |Sklon regresní křivky obsazenosti za posledních 60 min
+|`decreasing` |nižší než −0,5
+|`stable` |od −0,5 do 0,5 (bez krajních hodnot)
+|`increasing` |vyšší než 0,5
+|`unknown` |koeficient determinace je příliš nízký (trend nelze jednoznačně určit) nebo nejsou dostupná data
 |===
 
-Zařazení změn mimo pásma a časové okno, ze kterého se změna počítá, upřesní poskytovatel.
+Jednotku sklonu a mezní hodnotu koeficientu determinace upřesní poskytovatel.
 
 [[stani]]
 === Obsazenost parkovacích stání

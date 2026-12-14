@@ -4,14 +4,14 @@
 === 2.1.0
 
 * Dokumentace formátu `cz-ndic_d2-itp-status` (dříve `cz-ndic_d2-itp-situation`) verze 2.1 (DATEX II 3.4), převzatá
-  z dokumentace verze 2.0 (5. 4. 2024) do jednotné podoby dokumentace formátů NDIC.
+  z dokumentace verze 2.0 (vydání 2.0.2, 23. 5. 2024) do jednotné podoby dokumentace formátů NDIC.
 * Změny formátu 2.1: hlavička zprávy (`@profileName`, `@profileVersion`, identifikátor zdroje ve `feedType`)
   a profil zúžený na publikovaný obsah; tabulky elementů v kapitole 4 popisují celý zúžený profil.
 * Doplněn přehled formátu, kapitoly Pojmy, Odkazy na tabulku odpočívek (tvar identifikátorů, obrázek), Zpracování
   u odběratele a Validace.
 * Upřesněn význam `lastUpdated` (poslední potvrzení detektorem) a `measurementOrCalculationTime` (poslední změna,
   nepovinný), označení výpadku detekce poruchou, četnost 5 minut, `numberOfSpacesOverride` (stání s detekcí)
-  a `occupancyTrend` (jen logická skupina).
+  a `occupancyTrend` (jen logická skupina; klasifikace podle sklonu regresní křivky za 60 min převzatá z 2.0.2).
 * Doplněna pravidla po revizi: prvky podle druhu stavu a situace odpočívky, výpočet `occupancy` a `status`,
   porucha jen u odpočívky, přepnutí na novou verzi tabulky, časy v UTC, chování odběratele; vzorek s jmennými
   prostory deklarovanými v kořeni a s prefixy.
